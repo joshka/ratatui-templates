@@ -23,6 +23,9 @@ jobs:
         with:
           name: ${{ env.PROJECT_NAME }}
           template: ${{ env.TEMPLATE_NAME }}
+          arguments: >-
+            --define full-name=Test
+            --define github-repository=https://github.com/example/simple-app-test
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
       # we need to move the generated project to a temp folder, away from the template project

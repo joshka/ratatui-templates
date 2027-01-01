@@ -1,8 +1,12 @@
-let username = variable::get("username");
-let full_name = variable::prompt("Full name", `${username}`);
-variable::set("full-name", full_name);
+// Only ask for values that weren't passed with --define, so that CI can run without a terminal
+if !variable::is_set("full-name") {
+    let username = variable::get("username");
+    variable::set("full-name", variable::prompt("Full name", `${username}`));
+}
 
-let github_username = variable::prompt("GitHub username", "");
-let project_name = variable::get("project-name");
-let repo = variable::prompt("Git repository", `https://github.com/${github_username}/${project_name}`);
-variable::set("github-repository", repo);
+if !variable::is_set("github-repository") {
+    let github_username = variable::prompt("GitHub username", "");
+    let project_name = variable::get("project-name");
+    let repo = variable::prompt("Git repository", `https://github.com/${github_username}/${project_name}`);
+    variable::set("github-repository", repo);
+}
