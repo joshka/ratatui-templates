@@ -51,7 +51,7 @@ impl App {
             Constraint::Fill(1),
             Constraint::Length(1),
         ])
-        .areas(frame.size());
+        .areas(frame.area());
 
         self.render_header(frame, header);
         self.render_body(frame, body);
